@@ -18,7 +18,6 @@
             color: #fff;
         }
 
-        /* Header / Top Bar */
         .top-nav {
             display: flex;
             align-items: center;
@@ -28,7 +27,6 @@
             font-weight: bold;
         }
 
-        /* Profile Section */
         .profile-container {
             padding: 15px;
         }
@@ -46,6 +44,12 @@
             border-radius: 50%;
             border: 1px solid #333;
             object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .profile-pic:active {
+            transform: scale(0.95);
         }
 
         .stats {
@@ -67,7 +71,6 @@
             color: #efefef;
         }
 
-        /* Bio Section */
         .bio-section {
             margin-bottom: 20px;
         }
@@ -92,7 +95,6 @@
             margin-top: 4px;
         }
 
-        /* Action Buttons - Updated for 2 Buttons */
         .action-buttons {
             display: flex;
             gap: 8px;
@@ -100,7 +102,7 @@
         }
 
         .btn {
-            flex: 1; /* ২টা বাটন সমান জায়গা নিবে */
+            flex: 1;
             border: none;
             border-radius: 8px;
             padding: 8px 0;
@@ -119,7 +121,6 @@
         .btn-follow.following { background-color: #363636; }
         .btn-secondary { background-color: #363636; color: white; }
 
-        /* Tabs Section */
         .tabs {
             display: flex;
             border-top: 1px solid #262626;
@@ -139,7 +140,6 @@
             border-bottom: 2px solid #fff;
         }
 
-        /* Image Grid */
         .image-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -150,6 +150,7 @@
             aspect-ratio: 1 / 1;
             position: relative;
             background-color: #1a1a1a;
+            cursor: pointer;
         }
 
         .grid-item img {
@@ -158,16 +159,42 @@
             object-fit: cover;
         }
 
-        .video-icon {
+        /* Modal / Image View Styling - Updated */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            max-width: 95%; /* বোরো করা হয়েছে */
+            max-height: 95%; /* বোরো করা হয়েছে */
+            border-radius: 10px;
+        }
+
+        .close-btn {
             position: absolute;
-            top: 8px;
-            right: 8px;
-            font-size: 14px;
-            color: white;
+            top: 20px;
+            right: 30px;
+            color: #fff;
+            font-size: 30px;
+            cursor: pointer;
         }
     </style>
 </head>
 <body>
+
+    <div id="profileModal" class="modal">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <img class="modal-content" id="fullImage">
+    </div>
 
     <div class="top-nav">
         <i class="fas fa-arrow-left"></i>
@@ -177,7 +204,7 @@
 
     <div class="profile-container">
         <div class="profile-header">
-            <img src="https://i.ibb.co.com/HT357NsW/image.png" class="profile-pic" alt="Profile">
+            <img src="https://i.ibb.co.com/HT357NsW/image.png" class="profile-pic" alt="Profile" onclick="openModal(this.src)">
             <div class="stats">
                 <div class="stat-item"><span>6</span><p>posts</p></div>
                 <div class="stat-item"><span id="follower-count">11.2K</span><p>followers</p></div>
@@ -205,15 +232,15 @@
     </div>
 
     <div class="image-grid">
-        <div class="grid-item">
-            <i class="fas fa-play video-icon"></i>
-            <img src="https://ibb.co.com/DDgLk2bY" alt="Post">
+        <div class="grid-item" onclick="openModal(this.querySelector('img').src)">
+            <i class="fas fa-play" style="position: absolute; top: 8px; right: 8px; font-size: 14px;"></i>
+            <img src="https://i.ibb.co.com/DDgLk2bY/image.png" alt="Post">
         </div>
-        <div class="grid-item"><img src="https://ibb.co.com/FbmDPzs0"></div>
-        <div class="grid-item"><img src="https://ibb.co.com/wN5Xf4Jz"></div>
-        <div class="grid-item"><img src="https://ibb.co.com/N2T9k2J9"></div>
-        <div class="grid-item"><img src="https://ibb.co.com/60PX0knp"></div>
-        <div class="grid-item"><img src="https://ibb.co.com/3mPkQ1yw"></div>
+        <div class="grid-item" onclick="openModal(this.querySelector('img').src)"><img src="https://i.ibb.co.com/FbmDPzs0/image.png"></div>
+        <div class="grid-item" onclick="openModal(this.querySelector('img').src)"><img src="https://i.ibb.co.com/wN5Xf4Jz/image.png"></div>
+        <div class="grid-item" onclick="openModal(this.querySelector('img').src)"><img src="https://i.ibb.co.com/N2T9k2J9/image.png"></div>
+        <div class="grid-item" onclick="openModal(this.querySelector('img').src)"><img src="https://i.ibb.co.com/60PX0knp/image.png"></div>
+        <div class="grid-item" onclick="openModal(this.querySelector('img').src)"><img src="https://i.ibb.co.com/3mPkQ1yw/image.png"></div>
     </div>
 
     <script>
@@ -236,6 +263,24 @@
                 isFollowing = false;
             }
             countDisplay.innerText = followerCount.toFixed(1) + "K";
+        }
+
+        // Modal Functions for Viewing Image
+        function openModal(imgSrc) {
+            document.getElementById('profileModal').style.display = "flex";
+            document.getElementById('fullImage').src = imgSrc;
+        }
+
+        function closeModal() {
+            document.getElementById('profileModal').style.display = "none";
+        }
+
+        // Close modal when clicking outside the image
+        window.onclick = function(event) {
+            let modal = document.getElementById('profileModal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
         }
     </script>
 
