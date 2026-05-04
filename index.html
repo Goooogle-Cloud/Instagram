@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Profile UI | Avroo Hasan Pritom</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+        }
+
+        /* Header / Top Bar */
+        .top-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        /* Profile Section */
+        .profile-container {
+            padding: 15px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 15px;
+        }
+
+        .profile-pic {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            border: 1px solid #333;
+            object-fit: cover;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            text-align: center;
+            flex-grow: 1;
+            justify-content: space-around;
+        }
+
+        .stat-item span {
+            display: block;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .stat-item p {
+            font-size: 13px;
+            color: #efefef;
+        }
+
+        /* Bio Section */
+        .bio-section {
+            margin-bottom: 20px;
+        }
+
+        .display-name {
+            font-weight: bold;
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .bio-text {
+            font-size: 14px;
+            line-height: 1.4;
+            color: #f5f5f5;
+        }
+
+        .bio-link {
+            color: #e0f1ff;
+            text-decoration: none;
+            font-weight: 500;
+            display: block;
+            margin-top: 4px;
+        }
+
+        /* Action Buttons - Updated for 2 Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            flex: 1; /* ২টা বাটন সমান জায়গা নিবে */
+            border: none;
+            border-radius: 8px;
+            padding: 8px 0;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .btn-follow { background-color: #0095f6; color: white; }
+        .btn-follow.following { background-color: #363636; }
+        .btn-secondary { background-color: #363636; color: white; }
+
+        /* Tabs Section */
+        .tabs {
+            display: flex;
+            border-top: 1px solid #262626;
+            margin-top: 10px;
+        }
+
+        .tab-item {
+            flex: 1;
+            text-align: center;
+            padding: 12px 0;
+            color: #a8a8a8;
+            font-size: 20px;
+        }
+
+        .tab-item.active {
+            color: #fff;
+            border-bottom: 2px solid #fff;
+        }
+
+        /* Image Grid */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+        }
+
+        .grid-item {
+            aspect-ratio: 1 / 1;
+            position: relative;
+            background-color: #1a1a1a;
+        }
+
+        .grid-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .video-icon {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            font-size: 14px;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-nav">
+        <i class="fas fa-arrow-left"></i>
+        <span>Avroo Hasan Pritom <i class="fas fa-check-circle" style="color: #0095f6; font-size: 14px;"></i></span>
+        <i class="fas fa-ellipsis-v"></i>
+    </div>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            <img src="https://i.ibb.co.com/HT357NsW/image.png" class="profile-pic" alt="Profile">
+            <div class="stats">
+                <div class="stat-item"><span>6</span><p>posts</p></div>
+                <div class="stat-item"><span id="follower-count">11.2K</span><p>followers</p></div>
+                <div class="stat-item"><span>14</span><p>following</p></div>
+            </div>
+        </div>
+
+        <div class="bio-section">
+            <p class="display-name">Avroo Hasan Pritom</p>
+            <p class="bio-text">Don't Compare me with you.<br>Your Maximum is my minimun..!🗿⚡</p>
+            <a href="#" class="bio-link"><i class="fas fa-link"></i> @sabbir.sadaaf/</a>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn btn-follow" id="follow-btn" onclick="followUser()">Follow</button>
+            <a href="https://wa.me/8801954422790" class="btn btn-secondary">Message</a>
+        </div>
+    </div>
+
+    <div class="tabs">
+        <div class="tab-item active"><i class="fas fa-th"></i></div>
+        <div class="tab-item"><i class="fas fa-play-circle"></i></div>
+        <div class="tab-item"><i class="fas fa-sync-alt"></i></div>
+        <div class="tab-item"><i class="far fa-id-badge"></i></div>
+    </div>
+
+    <div class="image-grid">
+        <div class="grid-item">
+            <i class="fas fa-play video-icon"></i>
+            <img src="https://ibb.co.com/DDgLk2bY" alt="Post">
+        </div>
+        <div class="grid-item"><img src="https://ibb.co.com/FbmDPzs0"></div>
+        <div class="grid-item"><img src="https://ibb.co.com/wN5Xf4Jz"></div>
+        <div class="grid-item"><img src="https://ibb.co.com/N2T9k2J9"></div>
+        <div class="grid-item"><img src="https://ibb.co.com/60PX0knp"></div>
+        <div class="grid-item"><img src="https://ibb.co.com/3mPkQ1yw"></div>
+    </div>
+
+    <script>
+        let followerCount = 11.2;
+        let isFollowing = false;
+
+        function followUser() {
+            const btn = document.getElementById('follow-btn');
+            const countDisplay = document.getElementById('follower-count');
+
+            if (!isFollowing) {
+                followerCount += 0.1;
+                btn.innerText = "Following";
+                btn.classList.add('following');
+                isFollowing = true;
+            } else {
+                followerCount -= 0.1;
+                btn.innerText = "Follow";
+                btn.classList.remove('following');
+                isFollowing = false;
+            }
+            countDisplay.innerText = followerCount.toFixed(1) + "K";
+        }
+    </script>
+
+</body>
+</html>
+
